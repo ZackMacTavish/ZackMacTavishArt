@@ -4,6 +4,7 @@
   --font-mono: 'Space Mono', 'Courier New', monospace;
   --surface-primary: #ffffff;
   --surface-secondary: #f3f0e8;
+  --surface-tertiary: #e6e1d3;
   --space-section-compact: clamp(2.5rem, 5svh, 3.5rem);
   --space-section: clamp(3rem, 6svh, 5rem);
   --space-section-spacious: clamp(4rem, 8svh, 6rem);
@@ -15,6 +16,7 @@
 :root[data-theme='dark'] {
   --surface-primary: #0a0a0a;
   --surface-secondary: #1c1c1c;
+  --surface-tertiary: #2a2a2a;
 }
 
 body {

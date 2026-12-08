@@ -133,9 +133,6 @@ import quilt5Avif from '../../assets/optimized/quilt5.avif';
 import quilt6 from "../../assets/quilt6.jpg";
 import quilt6Webp from '../../assets/optimized/quilt6.webp';
 import quilt6Avif from '../../assets/optimized/quilt6.avif';
-import quilt7 from "../../assets/quilt7.jpg";
-import quilt7Webp from '../../assets/optimized/quilt7.webp';
-import quilt7Avif from '../../assets/optimized/quilt7.avif';
 import quilt8 from "../../assets/quilt8.jpg";
 import quilt8Webp from '../../assets/optimized/quilt8.webp';
 import quilt8Avif from '../../assets/optimized/quilt8.avif';
@@ -193,7 +190,7 @@ const OralHistorySection = styled.section`
   width: 100%;
   padding: var(--space-section-spacious) 0;
   box-sizing: border-box;
-  background: var(--surface-secondary);
+  background: var(--surface-tertiary);
 `;
 
 const OralHistoryIntro = styled.div`
@@ -906,14 +903,9 @@ export default function Dwelling() {
 </NarrativeFeatureSection>
 
 
-          {/* Quilt 7 and Quilt 8 as ImageTextSplit blocks on white */}
+          {/* Quilt 8 as an ImageTextSplit block on white */}
 
 <NarrativeFeatureSection>
-  <ImageTextSplit imageMode="framed" imageBlendMode="multiply" imageSrc={quilt7} imageAlt="Quilt artwork of Armistice Boulevard in Pawtucket, Rhode Island" imageAvif={quilt7Avif} imageWebp={quilt7Webp}>
-    <ArtHeader>Quilt 7</ArtHeader>
-    <ArtYear>2024</ArtYear>
-    <ArtDesc>Armistice Blvd., Pawtucket, RI</ArtDesc>
-  </ImageTextSplit>
   <ImageTextSplit imageMode="framed" imageBlendMode="multiply" imageSrc={quilt8} imageAlt="Quilt artwork of the Bruzzi house in Pawtucket, Rhode Island" imageAvif={quilt8Avif} imageWebp={quilt8Webp}>
     <ArtHeader>Quilt 8</ArtHeader>
     <ArtYear>2024</ArtYear>
