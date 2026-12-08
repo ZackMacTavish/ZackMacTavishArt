@@ -1,4 +1,4 @@
-import{j as e,C as l,b as n,u,c as x}from"./react-three-BKJczYnz.js";import{l as d}from"./index-DMjlI_0t.js";import{b as h}from"./About-BU4k4prk.js";import{j as f,k as j}from"./three-BgQdTZ1w.js";import"./website-logoresolutions-512px-CshVgYUQ.js";import"./seo-CQGM5pR8.js";import"./ResponsiveImage-DZUgHf6F.js";const g=d.div`
+import{j as e,C as l,b as n,u,c as x}from"./react-three-BKJczYnz.js";import{l as d}from"./index-C5VAGfIg.js";import{b as h}from"./About-BHanzpUq.js";import{j as f,k as j}from"./three-BgQdTZ1w.js";import"./website-logoresolutions-512px-CshVgYUQ.js";import"./seo-CkNhrUcr.js";import"./ResponsiveImage-BjmhswtV.js";const g=d.div`
   width: 100vw;
   height: 100vh;
   background-color: black;
