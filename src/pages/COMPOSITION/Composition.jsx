@@ -108,7 +108,6 @@ import ogAvif from '../../assets/optimized/No.3.avif';
 import grain from '../../assets/Grain.jpg';
 import grainWebp from '../../assets/optimized/Grain.webp';
 import grainAvif from '../../assets/optimized/Grain.avif';
-import ogImage from '../../assets/og/website-logoresolutions-1200x630.png';
 // Removed duplicate favicon imports
 
 const LanderSection = styled.div`
@@ -579,7 +578,7 @@ export default function Composition() {
 <Seo 
   title="Composition | Zack MacTavish Art & Design" 
   description="Composition is Zack MacTavish's first solo show, using the composition notebook as a metaphor for self-reflection through paintings, photographs, collages, rugs, and a self-published book made from 2019 to 2021." 
-  image={ogImage}
+  image="https://zackmactavish.com/og/composition.jpg"
   url={canonical}
   keywords={["composition", "painting", "render", "photography"]}
   authorName="Zack MacTavish"

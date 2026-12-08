@@ -6,14 +6,14 @@ import icon256 from '../../assets/og/favicon-clean-256.png';
 import icon512 from '../../assets/og/website-logoresolutions-512px.png';
 import React, { Suspense, lazy, useLayoutEffect, useEffect, useState } from 'react';
 import { Seo, ImageTextSplit, NarrativeFeatureSection } from '../../foundation/adapter'
-import styled, { keyframes } from 'styled-components';
-import me from '../../assets/Me.jpeg';
-import meWebp from '../../assets/optimized/Me.webp';
-import meAvif from '../../assets/optimized/Me.avif';
-import meWebp640 from '../../assets/optimized/Me-640.webp';
-import meWebp960 from '../../assets/optimized/Me-960.webp';
-import meAvif640 from '../../assets/optimized/Me-640.avif';
-import meAvif960 from '../../assets/optimized/Me-960.avif';
+import styled from 'styled-components';
+import portrait from '../../assets/Portrait.jpg';
+import portraitWebp640 from '../../assets/optimized/Portrait-640.webp';
+import portraitWebp960 from '../../assets/optimized/Portrait-960.webp';
+import portraitWebp1200 from '../../assets/optimized/Portrait-1200.webp';
+import portraitAvif640 from '../../assets/optimized/Portrait-640.avif';
+import portraitAvif960 from '../../assets/optimized/Portrait-960.avif';
+import portraitAvif1200 from '../../assets/optimized/Portrait-1200.avif';
 import imagereplace from '../../assets/BlackTurtleneck-popart-01.jpg';
 import imagereplaceWebp from '../../assets/optimized/BlackTurtleneck-popart-01.webp';
 import imagereplaceAvif from '../../assets/optimized/BlackTurtleneck-popart-01.avif';
@@ -35,7 +35,6 @@ const AUTHOR_SAME_AS = [
   'https://medium.com/@zmactavish',
 ];
 // ===================== SEO/OG/FAVICON ASSETS =====================
-import ogImage1200 from '../../assets/og/website-logoresolutions-1200x630.png';
 // import faviconIco from '../../assets/favicon.ico';
 
 
@@ -118,47 +117,110 @@ const SplitText = styled.div`
   align-self: center;
 `;
 
-/* ---------- Animations ---------- */
-const bounce = keyframes`
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
-`;
+/* Shared by the intro and quilt sections so both occupy identical space. */
+const SPLIT_WIDTH = 'min(86vw, 1120px)';
+const SPLIT_GAP = 'clamp(1.5rem, 3.5vw, 3.5rem)';
+const SPLIT_MEDIA_WIDTH = 'min(26vw, 28rem)';
+const SPLIT_TEXT_WIDTH = 'min(32vw, 34rem)';
+const SPLIT_TEXT_SIZE = 'clamp(1.04rem, 1.18vw, 1.26rem)';
 
-const ArrowWrapper = styled.div`
-  position: absolute;
-  bottom: 5%;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: ${bounce} 1.5s infinite ease-in-out;
-  opacity: ${(props) => (props.$visible ? 0.8 : 0)};
-  transition: opacity 0.6s ease;
-  pointer-events: none;
-`;
-
-const Arrow = styled.div`
-  width: 24px;
-  height: 24px;
-  border-left: 3px solid white;
-  border-bottom: 3px solid white;
-  transform: rotate(-45deg);
-  border-radius: 2px;
-`;
-
-/* ---------- About picture ---------- */
-const AboutPicture = styled.img`
-  width: 40vw;
-  padding-left: 2vw;
-  padding-top: 6vh;
+/* ---------- About intro: circular portrait beside copy (mirrors mactavish.xyz) ---------- */
+const AboutIntro = styled.div`
+  width: ${SPLIT_WIDTH};
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(1.75rem, 2.6vw, 2.1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: ${SPLIT_GAP};
 
   @media (max-width: 1000px) {
-    width: 100%;       /* full width on mobile */
-    padding-left: 0;   /* remove left padding */
-    padding-top: 5vh;  /* adjust top padding */
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
-  @media (max-width: 450px) {
+  @media (max-width: 700px) {
+    padding-bottom: 3.5vh;
+  }
+`;
+
+const AboutPortrait = styled(ResponsiveImage)`
+  display: block;
+  flex-shrink: 0;
+  width: ${SPLIT_MEDIA_WIDTH};
+  height: ${SPLIT_MEDIA_WIDTH};
+  border-radius: 50%;
+  overflow: hidden;
+  object-fit: cover;
+  object-position: center;
+
+  @media (max-width: 700px) {
+    width: 44vw;
+    height: 44vw;
+  }
+`;
+
+const AboutIntroText = styled(SplitText)`
+  width: ${SPLIT_TEXT_WIDTH};
+  font-size: ${SPLIT_TEXT_SIZE};
+
+  @media (max-width: 1000px) {
     width: 100%;
-    padding-top: 6vh;
+    max-width: 36rem;
+    font-size: 1.18rem;
+    text-align: center;
+  }
+`;
+
+const QuiltSplit = styled(ImageTextSplit)`
+  && {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: ${SPLIT_WIDTH};
+    max-width: none;
+    gap: ${SPLIT_GAP};
+  }
+
+  && > div:first-child {
+    flex: 0 0 ${SPLIT_MEDIA_WIDTH};
+    width: ${SPLIT_MEDIA_WIDTH};
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  && picture {
+    width: 100%;
+  }
+
+  && > div:last-child {
+    flex: 0 0 auto;
+    width: ${SPLIT_TEXT_WIDTH};
+    max-width: none;
+    height: auto;
+    font-size: ${SPLIT_TEXT_SIZE};
+  }
+
+  @media (max-width: 1000px) {
+    && {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    && > div:first-child {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+
+    && > div:last-child {
+      width: 100%;
+      max-width: 36rem;
+      margin: 0 auto;
+      font-size: 1.18rem;
+      text-align: center;
+      align-items: center;
+    }
   }
 `;
 
@@ -371,8 +433,6 @@ const GridImage = styled.div`
 
 
 const About = () => {
-  const [showArrow, setShowArrow] = useState(true);
-  const [hiddenForever, setHiddenForever] = useState(false);
   const [isDesktop, setDesktop] = useState(() => {
     if (typeof window === 'undefined') return false;
     return window.innerWidth > 900;
@@ -389,14 +449,6 @@ const About = () => {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!hiddenForever && window.scrollY > 50) {
-        setShowArrow(false);
-        setHiddenForever(true);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-
     const updateMedia = () => {
       setDesktop(window.innerWidth > 900);
       setAllowMotion(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -404,17 +456,16 @@ const About = () => {
     window.addEventListener('resize', updateMedia);
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', updateMedia);
     };
-  }, [hiddenForever]);
+  }, []);
 
   return (
     <div>
       <Seo 
         title="About | Zack MacTavish Art & Design" 
         description="About Zack MacTavish, an artist and product designer based in Philadelphia, PA." 
-  image={ogImage1200}
+  image="https://zackmactavish.com/og/about.jpg"
         url={canonical}
         keywords={["about", "artist", "product designer", "Philadelphia"]}
   authorName="Zack MacTavish"
@@ -441,33 +492,41 @@ const About = () => {
       <h1 style={visuallyHiddenHeadingStyle}>About Zack MacTavish</h1>
       {/* ---------- Module 1: About Picture + First Paragraph (ImageTextSplit) ---------- */}
       <NarrativeFeatureSection $spacing="spacious" style={{ position: 'relative' }}>
-        <ImageTextSplit splitSize="medium" imageMaxHeight="500px" imageSrc={me} imageWebp={meWebp} imageWebpSet={`${meWebp640} 640w, ${meWebp960} 960w, ${meWebp} 2200w`} imageAvif={meAvif} imageAvifSet={`${meAvif640} 640w, ${meAvif960} 960w, ${meAvif} 2200w`} imageSizes="(max-width: 900px) 100vw, 40vw" imageAlt="Portrait of Zack MacTavish" imageWidth={960} imageHeight={960} imageLoading="eager" imageDecoding="sync" imageFetchPriority="high">
-          <SplitText>
+        <AboutIntro>
+          <AboutPortrait
+            src={portrait}
+            avifSrcSet={`${portraitAvif640} 640w, ${portraitAvif960} 960w, ${portraitAvif1200} 1200w`}
+            webpSrcSet={`${portraitWebp640} 640w, ${portraitWebp960} 960w, ${portraitWebp1200} 1200w`}
+            sizes="(max-width: 700px) 44vw, 21vw"
+            alt="Portrait of Zack MacTavish"
+            width={960}
+            height={960}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            zoom={false}
+          />
+          <AboutIntroText>
        Zachary MacTavish is a multidisciplinary artist exploring memory, place, and personal 
        history through painting, textile, collage, and print. Having moved over twenty times across 
        six states, his practice is rooted in how displacement and movement shape identity over time. 
        His first solo show, Composition, used the composition notebook as a metaphor for 
        self-reflection across environments and personal growth.
-          </SplitText>
-        </ImageTextSplit>
-        {!hiddenForever && (
-          <ArrowWrapper $visible={showArrow}>
-            <Arrow />
-          </ArrowWrapper>
-        )}
+          </AboutIntroText>
+        </AboutIntro>
       </NarrativeFeatureSection>
       {/* ---------- Module 2 removed per request ---------- */}
 
       {/* ---------- Module 3: Quilt + Third Paragraph (ImageTextSplit) ---------- */}
       <NarrativeFeatureSection $preserveSpacing style={{ backgroundColor: 'var(--surface-secondary)' }}>
-        <ImageTextSplit splitSize="medium" imageMaxHeight="500px" imageSrc={quilthanging} imageWebp={quilthangingWebp} imageAvif={quilthangingAvif} imageAlt="Installed quilt from the Dwelling series">
+        <QuiltSplit splitSize="medium" imageMaxHeight="500px" imageSrc={quilthanging} imageWebp={quilthangingWebp} imageAvif={quilthangingAvif} imageAlt="Installed quilt from the Dwelling series">
           <SplitQuiltText>
             His current work shifts focus from transition to permanence: the homes, families, 
             and communities that endure across a life in motion. Working in quilting, embroidery, 
             collage, painting, and an artist book, MacTavish archives personal and familial histories 
             through fiber and stitch, treating the domestic and inherited as subjects worthy of preservation.
           </SplitQuiltText>
-        </ImageTextSplit>
+        </QuiltSplit>
       </NarrativeFeatureSection>
 
       {/* ---------- Module 4: Three.js Scene ---------- */}

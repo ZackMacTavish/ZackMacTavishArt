@@ -3,6 +3,7 @@
 import React from 'react'
 import { Seo as FoundationSeo, Grid60 as FoundationGrid60 } from '@zackmactavish/foundation'
 import styled from 'styled-components'
+import { ZoomIn } from 'lucide-react'
 import SEOFallback from '../components/SEO/SEO.jsx'
 
 // Export a common SEO component
@@ -227,6 +228,7 @@ const SplitMedia = styled.div`
 		position: relative;
 		z-index: ${props => (props.$imageBlendMode ? '1' : 'auto')};
 		margin: 0 auto;
+		cursor: zoom-in;
 		border-radius: 24px;
 		box-shadow: ${props => (props.$imageMode === 'framed' ? 'none' : '0 2px 12px 0 rgba(0,0,0,0.06)')};
 		mix-blend-mode: ${props => props.$imageBlendMode || 'normal'};
@@ -261,6 +263,46 @@ const SplitMedia = styled.div`
 			min-height: 120px;
 			border-radius: 16px;
 		}
+	}
+`
+
+const ImageZoomCue = styled.span`
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	z-index: 3;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.38rem;
+	padding: 0.42rem 0.62rem;
+	border: 1px solid ${props => props.theme.landingControlBorder};
+	border-radius: 999px;
+	background: ${props => props.theme.landingControlBackground};
+	color: ${props => props.theme.landingControlText};
+	font-family: 'Space Grotesk', sans-serif;
+	font-size: 0.72rem;
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	opacity: 0;
+	transform: translateY(-4px);
+	transition: opacity 160ms ease, transform 160ms ease;
+	pointer-events: none;
+	backdrop-filter: blur(8px);
+
+	picture:hover &,
+	picture > img[data-image-zoom='true']:focus-visible + & {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	@media (hover: none), (pointer: coarse) {
+		opacity: 0.86;
+		transform: translateY(0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
 	}
 `
 
@@ -355,13 +397,24 @@ export function ImageTextSplit({
 				React.createElement('img', {
 					src: imageSrc,
 					alt: imageAlt,
+					'data-image-zoom': imageAlt ? 'true' : undefined,
+					'data-cursor-hover': imageAlt ? 'true' : undefined,
+					role: imageAlt ? 'button' : undefined,
+					tabIndex: imageAlt ? 0 : undefined,
+					'aria-label': imageAlt ? `View ${imageAlt} larger` : undefined,
 					width: imageWidth,
 					height: imageHeight,
 					sizes: imageSizes,
 					loading: imageLoading,
 					decoding: imageDecoding,
 					fetchPriority: imageFetchPriority,
-				})
+				}),
+				React.createElement(
+					ImageZoomCue,
+					{ 'data-image-zoom-cue': true, 'aria-hidden': 'true' },
+					React.createElement(ZoomIn, { size: 14, strokeWidth: 1.8 }),
+					'View larger'
+				)
 			)
 		),
 		React.createElement(

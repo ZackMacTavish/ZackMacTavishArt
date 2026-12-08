@@ -8,7 +8,6 @@ import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } f
 import { Seo } from '../../foundation/adapter';
 import { Link, useLocation } from 'react-router-dom';
 import { canonicalFromLocation } from '../../utils/seo';
-import ogImage from '../../assets/og/website-logoresolutions-1200x630.png';
 import { useTheme } from 'styled-components';
 
 const ProjectCarousel = lazy(() => import('./ProjectCarousel'));
@@ -170,7 +169,7 @@ export default function LandingPage({ showCarousel = true }) {
       <Seo
         title="Zack MacTavish Art & Design"
         description="Portfolio home showcasing art, design, printmaking, photography, and 3D works by Zack MacTavish."
-        image={ogImage}
+        image="https://zackmactavish.com/og/home-og-black.jpg"
         url={canonical}
         keywords={['home', 'portfolio', 'art', 'design', 'printmaking', 'photography', '3D']}
         authorName="Zack MacTavish"

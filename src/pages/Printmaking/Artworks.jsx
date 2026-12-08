@@ -94,7 +94,6 @@ import {
 import { FramedThreeImageGrid as SharedFramedThreeImageGrid, TwoImageGrid as SharedTwoImageGrid } from '../Dwelling/Dwelling';
 import styled from 'styled-components';
 // ===================== SEO/OG/FAVICON ASSETS =====================
-import ogImage1200 from '/src/assets/og/website-logoresolutions-1200x630.png';
 import favicon16 from '/src/assets/og/website-logoresolutions-16px.png';
 import favicon32 from '/src/assets/og/website-logoresolutions-32px.png';
 import appleTouchIcon from '/src/assets/og/website-logoresolutions-180px.png';
@@ -440,7 +439,7 @@ export default function Artworks() {
       <Seo 
         title="Printmaking | Zack MacTavish Art & Design" 
         description="Screen printing and mixed media works, including collaborations with Olivia Zita Smith and CMYK experiments." 
-        image={ogImage1200}
+        image="https://zackmactavish.com/og/printmaking.jpg"
         url={canonicalFromLocation(useLocation())}
         keywords={["printmaking", "screenprint", "collaboration", "CMYK", "collage"]}
   authorName="Zack MacTavish"

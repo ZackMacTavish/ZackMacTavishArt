@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "r
 import './App.css';
 import Customcursor from "./components/CustomCursor/customcursor";
 import Footer from "./components/Footer/Footer";
+import ImageLightbox from "./components/Images/ImageLightbox";
 
 // Themes
 import { GlobalStyles, lightTheme, darkTheme, tokens } from '@zackmactavish/foundation'
@@ -234,6 +235,7 @@ function AppRoutes({ theme, onToggleTheme }) {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
+      <ImageLightbox routeKey={location.key} />
       {showNav ? <Footer /> : null}
     </>
   );

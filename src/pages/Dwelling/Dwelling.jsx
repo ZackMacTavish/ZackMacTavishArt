@@ -139,9 +139,9 @@ import quilt7Avif from '../../assets/optimized/quilt7.avif';
 import quilt8 from "../../assets/quilt8.jpg";
 import quilt8Webp from '../../assets/optimized/quilt8.webp';
 import quilt8Avif from '../../assets/optimized/quilt8.avif';
-import quilt9 from "../../assets/quilt9.jpg";
-import quilt9Webp from '../../assets/optimized/quilt9.webp';
-import quilt9Avif from '../../assets/optimized/quilt9.avif';
+import QuiltMagazine from '../../components/Images/QuiltMagazine';
+import { olympiaAvenueImages } from '../../data/olympiaAvenue';
+import { armisticeBlvdImages } from '../../data/armisticeBlvd';
 import grandparents from "../../assets/JanetDavidDominicMarie.JPG"
 import grandparentsWebp from '../../assets/optimized/JanetDavidDominicMarie.webp';
 import grandparentsAvif from '../../assets/optimized/JanetDavidDominicMarie.avif';
@@ -658,7 +658,6 @@ export const SingleImageGrid = styled.div`
 // Style hook: when ImageTextSplit has className "blend-img", apply multiply blend and soft gray background to the image itself
 // We'll inject a small style tag in the component to scope this rule.
 
-import ogImage from '../../assets/og/website-logoresolutions-1200x630.png';
 // Removed PNG favicon imports
 // Removed duplicate imports
 
@@ -771,7 +770,7 @@ export default function Dwelling() {
           <Seo 
             title="Dwelling | Zack MacTavish Art & Design" 
             description="Dwelling is a series of quilts, collages, and mixed media works exploring houses, memories, and storytelling." 
-            image={ogImage}
+            image="https://zackmactavish.com/og/dwelling.jpg"
             url={canonical}
             keywords={["dwelling", "quilts", "collages", "mixed media", "houses", "memories"]}
             authorName="Zack MacTavish"
@@ -835,6 +834,24 @@ export default function Dwelling() {
   </TextContainer>
 </FullHeightTextSection>
 
+          {/* Armistice Blvd.: magazine layout */}
+<NarrativeFeatureSection>
+  <QuiltMagazine images={armisticeBlvdImages} rowRatio="23 / 20">
+    <ArtHeader>Armistice Blvd.</ArtHeader>
+    <ArtYear>2026</ArtYear>
+    <ArtDesc>Armistice Blvd., Pawtucket, RI</ArtDesc>
+  </QuiltMagazine>
+</NarrativeFeatureSection>
+
+          {/* Olympia Avenue: magazine layout */}
+<NarrativeFeatureSection>
+  <QuiltMagazine images={olympiaAvenueImages}>
+    <ArtHeader>Olympia Avenue</ArtHeader>
+    <ArtYear>2026</ArtYear>
+    <ArtDesc>Olympia Ave, Pawtucket, RI</ArtDesc>
+  </QuiltMagazine>
+</NarrativeFeatureSection>
+
           {/* Open House front and back */}
           <NarrativeFeatureSection>
             <ImageTextSplit imageMode="framed" imageBlendMode="multiply" imageSrc={housefront} imageAlt="Open House Front mixed-media painting with embroidery" imageAvif={housefrontAvif} imageWebp={housefrontWebp}>
@@ -848,40 +865,6 @@ export default function Dwelling() {
               <ArtDesc>Acrylic, sewing, and embroidery on canvas.</ArtDesc>
             </ImageTextSplit>
           </NarrativeFeatureSection>
-
-            {/* Tuzio and Bruzzi family photographs */}
-          <NarrativeFeatureSection>
-            <ImageTextSplit className="blend-img" imageSrc={greatgrandparents} imageAlt="David, Janet, Herman, and Nana Tuzio" imageAvif={greatgrandparentsAvif} imageWebp={greatgrandparentsWebp}>
-              <ArtHeader>David, Janet, Herman, and Nana Tuzio</ArtHeader>
-              <ArtYear>July, 1960</ArtYear>
-              <ArtDesc>My uncle, grandmother, and great-great-grandparents who immigrated from Italy.</ArtDesc>
-            </ImageTextSplit>
-            <ImageTextSplit className="blend-img" imageSrc={grandparents} imageAlt="David, Janet, Dominic, and Marie Bruzzi" imageAvif={grandparentsAvif} imageWebp={grandparentsWebp}>
-              <ArtHeader>David, Janet, Dominic, and Marie Bruzzi</ArtHeader>
-              <ArtDesc>My uncle, grandmother, and great-grandparents.</ArtDesc>
-            </ImageTextSplit>
-          </NarrativeFeatureSection>
-
-          <OralHistorySection>
-            <OralHistoryIntro>
-              <OralHistoryTitle>From Then and Now: Conversations with My Grandmother</OralHistoryTitle>
-              <OralHistoryCopy>
-                I interviewed my grandmother, Janet, about her life and the memories she carries from one home and generation to the next. Alongside our conversations, I collected photographs from her family archive and brought the stories and images together in this book.
-              </OralHistoryCopy>
-            </OralHistoryIntro>
-            <BookFlip assetDirectory="dwelling-book" bookTitle="From Then and Now" />
-          </OralHistorySection>
-
-    
-
-          {/* DWELLING MASH I Section (formerly DWELLING MASH II) */}
-
-<div style={{ width: '100%', backgroundColor: 'var(--surface-primary)' }}>
-  <TwoImageGrid className="one-row rounded-corners">
-    <ResponsiveImage src={house1} webpSrc={house1Webp} avifSrc={house1Avif} alt="Dwelling collage of a house exterior" imgStyle={{ transform: "scale(0.9)" }} />
-    <ResponsiveImage src={house2} webpSrc={house2Webp} avifSrc={house2Avif} alt="Dwelling collage of a layered house exterior" imgStyle={{ transform: "scale(0.9)" }} />
-  </TwoImageGrid>
-</div>
 
           {/* Quilt 1, Quilt 2, Quilt 3 as ImageTextSplit blocks on white */}
 <NarrativeFeatureSection>
@@ -923,7 +906,7 @@ export default function Dwelling() {
 </NarrativeFeatureSection>
 
 
-          {/* Quilt 7, Quilt 8, Quilt 9 as ImageTextSplit blocks on white */}
+          {/* Quilt 7 and Quilt 8 as ImageTextSplit blocks on white */}
 
 <NarrativeFeatureSection>
   <ImageTextSplit imageMode="framed" imageBlendMode="multiply" imageSrc={quilt7} imageAlt="Quilt artwork of Armistice Boulevard in Pawtucket, Rhode Island" imageAvif={quilt7Avif} imageWebp={quilt7Webp}>
@@ -936,11 +919,6 @@ export default function Dwelling() {
     <ArtYear>2024</ArtYear>
     <ArtDesc>Bruzzi house, Pawtucket, RI</ArtDesc>
   </ImageTextSplit>
-  <ImageTextSplit imageMode="framed" imageBlendMode="multiply" imageSrc={quilt9} imageAlt="Quilt artwork of Olympia Avenue in Pawtucket, Rhode Island" imageAvif={quilt9Avif} imageWebp={quilt9Webp}>
-    <ArtHeader>Quilt 9</ArtHeader>
-    <ArtYear>2024</ArtYear>
-    <ArtDesc>Olympia Ave, Pawtucket, RI</ArtDesc>
-  </ImageTextSplit>
 </NarrativeFeatureSection>
 
           {/* Manistee Street section (added to match pasted code) */}
@@ -951,6 +929,29 @@ export default function Dwelling() {
               <ArtDesc>Reduction relief woodblock print.</ArtDesc>
             </ImageTextSplit>
           </NarrativeFeatureSection>
+
+            {/* Tuzio and Bruzzi family photographs */}
+          <NarrativeFeatureSection>
+            <ImageTextSplit className="blend-img" imageSrc={greatgrandparents} imageAlt="David, Janet, Herman, and Nana Tuzio" imageAvif={greatgrandparentsAvif} imageWebp={greatgrandparentsWebp}>
+              <ArtHeader>David, Janet, Herman, and Nana Tuzio</ArtHeader>
+              <ArtYear>July, 1960</ArtYear>
+              <ArtDesc>My uncle, grandmother, and great-great-grandparents who immigrated from Italy.</ArtDesc>
+            </ImageTextSplit>
+            <ImageTextSplit className="blend-img" imageSrc={grandparents} imageAlt="David, Janet, Dominic, and Marie Bruzzi" imageAvif={grandparentsAvif} imageWebp={grandparentsWebp}>
+              <ArtHeader>David, Janet, Dominic, and Marie Bruzzi</ArtHeader>
+              <ArtDesc>My uncle, grandmother, and great-grandparents.</ArtDesc>
+            </ImageTextSplit>
+          </NarrativeFeatureSection>
+
+          <OralHistorySection>
+            <OralHistoryIntro>
+              <OralHistoryTitle>From Then and Now: Conversations with My Grandmother</OralHistoryTitle>
+              <OralHistoryCopy>
+                I interviewed my grandmother, Janet, about her life and the memories she carries from one home and generation to the next. Alongside our conversations, I collected photographs from her family archive and brought the stories and images together in this book.
+              </OralHistoryCopy>
+            </OralHistoryIntro>
+            <BookFlip assetDirectory="dwelling-book" bookTitle="From Then and Now" />
+          </OralHistorySection>
 
           {/* Grid of small images */}
           <PicturesFlex>
@@ -980,6 +981,14 @@ export default function Dwelling() {
                   <RisoItem as={ResponsiveImage} style={{padding:"2vw"}} $Width='20vw' src={taylor} webpSrc={taylorWebp} avifSrc={taylorAvif} alt="Taylor house print" />
               </PhotoFlexone>
           </PicturesFlex>
+
+          {/* DWELLING MASH I Section (formerly DWELLING MASH II) */}
+<div style={{ width: '100%', backgroundColor: 'var(--surface-primary)' }}>
+  <TwoImageGrid className="one-row rounded-corners">
+    <ResponsiveImage src={house1} webpSrc={house1Webp} avifSrc={house1Avif} alt="Dwelling collage of a house exterior" imgStyle={{ transform: "scale(0.9)" }} />
+    <ResponsiveImage src={house2} webpSrc={house2Webp} avifSrc={house2Avif} alt="Dwelling collage of a layered house exterior" imgStyle={{ transform: "scale(0.9)" }} />
+  </TwoImageGrid>
+</div>
 
           {/* Final DWELLING MASH section */}
           <div style={{ backgroundColor: 'var(--surface-primary)', width: '100vw' }}>

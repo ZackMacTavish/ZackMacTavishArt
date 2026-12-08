@@ -65,6 +65,9 @@ function routeToUrl(siteUrl, routePath) {
 // at the project root, use that; otherwise fall back to the global default.
 function resolveRouteImage(siteUrl, routePath) {
   const slug = routePath === '/' ? 'home' : routePath.replace(/^\//, '');
+  if (routePath === '/') {
+    return `${siteUrl.replace(/\/$/, '')}/og/home-og-black.jpg`;
+  }
   const candidates = ['jpg', 'jpeg', 'png', 'webp'];
   for (const ext of candidates) {
     const filename = `${slug}.${ext}`;

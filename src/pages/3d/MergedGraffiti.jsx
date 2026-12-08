@@ -23,7 +23,6 @@ import {
 } from '../COMPOSITION/Composition';
 import { FramedThreeImageGrid, SingleImageGrid } from '../Dwelling/Dwelling';
 // ===================== SEO/OG/FAVICON ASSETS =====================
-import ogImage1200 from '../../assets/og/website-logoresolutions-1200x630.png';
 // Removed PNG favicon imports
 import { NewSection } from '../About/About';
 
@@ -152,7 +151,7 @@ export default function MergedGraffiti() {
       <Seo 
         title="3D & Graffiti | Zack MacTavish Art & Design" 
         description="Graffiti roots, Rhino 3D renders, and murals across Chicago, Brooklyn, Denver, and more." 
-        image={ogImage1200}
+        image="https://zackmactavish.com/og/3d.jpg"
         url={canonicalFromLocation(useLocation())}
         keywords={["3D", "graffiti", "Rhino", "murals", "Chicago", "Brooklyn", "Denver"]}
   authorName="Zack MacTavish"

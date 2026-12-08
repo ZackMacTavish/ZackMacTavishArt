@@ -12,7 +12,6 @@ import ResponsiveImage from '../../components/Images/ResponsiveImage';
 import {ThreeImageGrid } from '../Dwelling/Dwelling'; // adjust path as needed
 import styled from 'styled-components';
 // ===================== SEO/OG/FAVICON ASSETS =====================
-import ogImage1200 from '../../assets/og/website-logoresolutions-1200x630.png';
 // Removed PNG favicon imports
 
 // Composition components
@@ -162,7 +161,7 @@ export default function Photography() {
       <Seo 
         title="Photography | Zack MacTavish Art & Design" 
         description="A selection of film photographs and polaroids from Hawaii, New York, Portland, and more." 
-  image={ogImage1200}
+  image="https://zackmactavish.com/og/photography.jpg"
         url={canonicalFromLocation(useLocation())}
         keywords={["photography", "film", "polaroid", "Hawaii", "Brooklyn", "Portland"]}
   authorName="Zack MacTavish"

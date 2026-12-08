@@ -432,6 +432,7 @@ export default function ProjectCarousel() {
             avifSrcSet={project.imageAvifSet}
             sizes={stacked ? '(max-width: 980px) 92vw, 640px' : '(max-width: 1200px) 70vw, 68rem'}
             alt={project.title}
+            zoom={false}
             loading={i === 0 ? 'eager' : 'lazy'}
             decoding="async"
             fetchPriority={i === 0 ? 'high' : undefined}

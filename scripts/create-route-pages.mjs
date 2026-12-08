@@ -148,6 +148,13 @@ function extensionToMime(ext) {
 function resolveRouteImageMeta(siteUrl, routePath) {
   const slug = routePath === '/' ? 'home' : routePath.replace(/^\//, '');
   const baseUrl = siteUrl.replace(/\/$/, '');
+  if (routePath === '/') {
+    return {
+      url: `${baseUrl}/og/home-og-black.jpg`,
+      type: 'image/jpeg',
+      alt: (OG_MANIFEST.home && OG_MANIFEST.home.alt) || 'White Zack MacTavish logo on a black background.',
+    };
+  }
   for (const ext of ['jpg', 'jpeg', 'png', 'webp']) {
     const filename = `${slug}.${ext}`;
     if (fs.existsSync(path.join(publicOgDir, filename))) {
@@ -161,7 +168,7 @@ function resolveRouteImageMeta(siteUrl, routePath) {
     }
   }
   return {
-    url: `${baseUrl}/og-default.png`,
+    url: `${baseUrl}/og-default-black.png`,
     type: 'image/png',
     alt: 'Zack MacTavish Art & Design logo.',
   };
@@ -197,6 +204,8 @@ function applyRouteMetadata(html, siteUrl, routePath) {
   const ogImage = escapeHtml(image.url);
   const ogImageType = escapeHtml(image.type);
   const ogImageAlt = escapeHtml(image.alt);
+  const baseUrl = siteUrl.replace(/\/$/, '');
+  const twitterImage = routePath === '/' ? `${baseUrl}/og/home-x-black.jpg` : image.url;
 
   let nextHtml = replaceOrInsert(html, /<title>[\s\S]*?<\/title>/, `<title>${title}</title>`);
   nextHtml = replaceOrInsert(nextHtml, /<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${description}" />`);
@@ -210,8 +219,23 @@ function applyRouteMetadata(html, siteUrl, routePath) {
   nextHtml = replaceOrInsert(nextHtml, /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${ogImageAlt}" />`);
   nextHtml = replaceOrInsert(nextHtml, /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${title}" />`);
   nextHtml = replaceOrInsert(nextHtml, /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${description}" />`);
-  nextHtml = replaceOrInsert(nextHtml, /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${ogImage}" />`);
+  nextHtml = replaceOrInsert(nextHtml, /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${escapeHtml(twitterImage)}" />`);
   nextHtml = replaceOrInsert(nextHtml, /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image:alt" content="${ogImageAlt}" />`);
+  if (routePath === '/') {
+    const squareImage = `${baseUrl}/og/home-square-black.jpg`;
+    const squareMeta = [
+      `<meta property="og:image" content="${squareImage}" />`,
+      `<meta property="og:image:secure_url" content="${squareImage}" />`,
+      '<meta property="og:image:type" content="image/jpeg" />',
+      '<meta property="og:image:width" content="1200" />',
+      '<meta property="og:image:height" content="1200" />',
+      `<meta property="og:image:alt" content="${ogImageAlt}" />`,
+    ].join('\n    ');
+    nextHtml = nextHtml.replace(
+      /(<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>)/,
+      `$1\n    ${squareMeta}`,
+    );
+  }
   nextHtml = replaceOrInsertJsonLd(nextHtml, jsonLd);
 
   return nextHtml;
