@@ -280,6 +280,21 @@ export default function BookFlip({ assetDirectory = 'composition-book', bookTitl
     return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
   }, []);
 
+  const bookKey = isFullscreen ? 'fullscreen' : `embedded-${embeddedPageHeight}`;
+  const hasPages = pages.length > 0;
+
+  // react-pageflip never destroys its PageFlip instance, so every remount would leak
+  // window-level touch/mouse listeners that can block page scrolling on touch devices.
+  useEffect(() => {
+    const book = bookRef.current;
+
+    return () => {
+      const flip = book?.pageFlip();
+      // StrictMode re-runs effects on a live book, so only destroy once it is detached.
+      if (flip && !flip.getUI().getDistElement().isConnected) flip.destroy();
+    };
+  }, [bookKey, hasPages]);
+
   const pageFlip = () => bookRef.current?.pageFlip();
 
   const showFirstPage = () => pageFlip()?.turnToPage(0);
@@ -327,7 +342,7 @@ export default function BookFlip({ assetDirectory = 'composition-book', bookTitl
         {!error && pages.length === 0 && <Status role="status">Loading book...</Status>}
         {pages.length > 0 && (
           <HTMLFlipBook
-            key={isFullscreen ? 'fullscreen' : `embedded-${embeddedPageHeight}`}
+            key={bookKey}
             ref={bookRef}
             startPage={currentPage}
             width={424}

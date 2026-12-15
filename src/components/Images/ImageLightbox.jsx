@@ -13,6 +13,7 @@ const Overlay = styled.div`
   box-sizing: border-box;
   background: rgba(0, 0, 0, 0.96);
   overflow: hidden;
+  overscroll-behavior: contain;
 `;
 
 const Artwork = styled.picture`
@@ -230,6 +231,7 @@ export default function ImageLightbox({ routeKey }) {
       role="dialog"
       aria-modal="true"
       aria-label={activeImage.alt ? `Expanded view: ${activeImage.alt}` : 'Expanded image view'}
+      onTouchMove={(event) => event.stopPropagation()}
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}

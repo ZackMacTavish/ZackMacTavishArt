@@ -4,21 +4,6 @@ import appleTouchIcon from '../../assets/og/website-logoresolutions-180px.png';
 import icon192 from '../../assets/og/website-logoresolutions-192px.png';
 import icon256 from '../../assets/og/favicon-clean-256.png';
 import icon512 from '../../assets/og/website-logoresolutions-512px.png';
-// Composition assets for ImageTextSplit sections
-import orbital from '../../assets/Orbital.jpg';
-import spraywash from '../../assets/Spraypaintwash.png';
-import staircases from '../../assets/Staircases.jpg';
-import coney from '../../assets/Coney.jpg';
-import brooklyn from '../../assets/Brooklyn.jpg';
-import brooklyn2 from '../../assets/Brooklyn2.jpg';
-import rug from '../../assets/Rug.jpg';
-import mash1 from '../../assets/Mash1.png';
-import mash2 from '../../assets/Mash2.png';
-import mash3 from '../../assets/Mash3.png';
-import mash4 from '../../assets/Mash4.png';
-import mash5 from '../../assets/Mash5.png';
-import og from '../../assets/No.3.png';
-import grain from '../../assets/Grain.jpg';
 import React, { useLayoutEffect, useEffect } from 'react';
 import { FullHeightTextSection, ImageTextSplit, NarrativeFeatureSection, Seo, TextContainer, TextContent } from '../../foundation/adapter'
 import { useLocation } from 'react-router-dom'
@@ -76,8 +61,6 @@ import maynardAvif from '../../assets/optimized/maynard.avif';
 import armistice3 from '../../assets/armistice3.jpg';
 import armistice3Webp from '../../assets/optimized/armistice3.webp';
 import armistice3Avif from '../../assets/optimized/armistice3.avif';
-import house5 from '../../assets/house1.jpg';
-import house6 from '../../assets/house2.jpg';
 import house3 from '../../assets/house3.jpg';
 import house3Webp from '../../assets/optimized/house3.webp';
 import house3Avif from '../../assets/optimized/house3.avif';
@@ -234,6 +217,15 @@ const TopImagesFlex = styled.div`
   background-color: var(--surface-primary);
   padding: 2vw 0;
   box-sizing: border-box;
+`;
+
+const TopImagesSection = styled.div`
+  background-color: var(--surface-primary);
+  width: 100vw;
+
+  @media (max-width: 900px) {
+    padding-top: var(--layout-header-height);
+  }
 `;
 
 export const ThreeImageGrid = styled.div`
@@ -811,12 +803,12 @@ export default function Dwelling() {
             .blend-backdrop { pointer-events: none; }
           `}</style>
           {/* Top housemash images horizontally */}
-         <div style={{ backgroundColor: 'var(--surface-primary)', width: '100vw' }}>
+         <TopImagesSection>
            <TwoImageGrid className="large rounded-corners">
                <ResponsiveImage src={housemash} webpSrc={housemashWebp} webpSrcSet={`${housemashWebp640} 640w, ${housemashWebp960} 960w, ${housemashWebp} 2200w`} avifSrc={housemashAvif} avifSrcSet={`${housemashAvif640} 640w, ${housemashAvif960} 960w, ${housemashAvif} 2200w`} sizes="(max-width: 900px) 92vw, 47vw" alt="Layered house collage from the Dwelling series" width={4000} height={3000} loading="eager" decoding="sync" fetchPriority="high" />
                <ResponsiveImage src={housemash2} webpSrc={housemash2Webp} webpSrcSet={`${housemash2Webp640} 640w, ${housemash2Webp960} 960w, ${housemash2Webp} 2200w`} avifSrc={housemash2Avif} avifSrcSet={`${housemash2Avif640} 640w, ${housemash2Avif960} 960w, ${housemash2Avif} 2200w`} sizes="(max-width: 900px) 92vw, 47vw" alt="Layered house collage with stitched details from the Dwelling series" width={4000} height={3000} loading="lazy" decoding="async" />
            </TwoImageGrid>
-         </div>
+         </TopImagesSection>
 
           {/* Intro Text Section */}
      <FullHeightTextSection>
